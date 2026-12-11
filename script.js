@@ -29,7 +29,7 @@ function render() {
   const last = called[called.length - 1];
   const display = byId('big-number');
   display.textContent = last ?? '—';
-  display.classList.toggle('is-empty', last === undefined);
+  byId('count').textContent = called.length;
   const set = new Set(called);
   byId('remaining').textContent = 90 - called.length;
   buttons.forEach((button, i) => {

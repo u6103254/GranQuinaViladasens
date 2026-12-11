@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#073e2d">
   <title>La Quina de Viladasens</title>
   <link rel="icon" href="viladasens.webp">
-  <link rel="stylesheet" href="style.css?v=4">
-  <script src="script.js?v=4" defer></script>
+  <link rel="stylesheet" href="style.css?v=5">
+  <script src="script.js?v=5" defer></script>
 </head>
 <body>
   <header class="header">
@@ -19,11 +19,12 @@
     <svg class="ribbon" viewBox="0 0 1440 48" preserveAspectRatio="none" aria-hidden="true"><path fill="#f5cb26" d="M0 10 Q180 -6 410 24 T850 39 Q1100 36 1440 5 L1440 48 H0Z"/><path fill="#bb152c" d="M0 25 Q180 2 410 32 T850 44 Q1100 40 1440 15 L1440 48 H0Z"/><path fill="#fafaf7" d="M0 38 Q180 12 410 36 T850 46 Q1100 44 1440 29 L1440 48 H0Z"/></svg>
   </header>
   <main>
-    <div class="board-header">Pendents: <strong id="remaining">90</strong></div>
-    <div class="game-stage">
-      <aside class="number-display" aria-label="Número seleccionat"><div id="big-number" class="big-number" role="status" aria-live="polite" aria-atomic="true">—</div></aside>
-      <div class="board-wrap"><section id="board" class="board" aria-label="Números de l’1 al 90"></section></div>
-    </div>
+    <section class="scoreboard" aria-label="Estat de la partida">
+      <div class="score-card"><span>Cantats</span><strong id="count">0</strong></div>
+      <div class="score-card score-current"><span>Últim número</span><strong id="big-number" aria-live="polite" aria-atomic="true">—</strong></div>
+      <div class="score-card"><span>Pendents</span><strong id="remaining">90</strong></div>
+    </section>
+    <div class="board-wrap"><section id="board" class="board" aria-label="Números de l’1 al 90"></section></div>
     <noscript>Cal activar JavaScript per jugar.</noscript>
     <div class="actions">
       <button id="undo" class="action" type="button">↶ Desfer</button>

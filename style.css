@@ -24,10 +24,13 @@ main{flex:1;min-height:0;width:100%;max-width:1500px;margin:0 auto;padding:4px c
 /* Logotip oficial sense text addicional ni deformacions. */
 .beneficiary{justify-content:center;align-items:flex-end}.beneficiary img{display:block;width:auto;max-width:100%;height:auto;max-height:clamp(26px,8vh,80px);object-fit:contain;background:#fff;border-radius:6px;padding:4px;box-sizing:border-box}
 
-/* Número cantat en gran, sense cap etiqueta visible. */
-.game-stage{flex:1 1 0;min-height:0;min-width:0;display:flex;align-items:stretch;gap:clamp(8px,2vw,28px)}
-.number-display{flex:0 0 clamp(120px,24%,330px);min-width:0;display:grid;place-items:center;align-self:stretch}
-.big-number{width:100%;aspect-ratio:1/1;max-height:100%;display:grid;place-items:center;background:var(--gold);color:#392b00;border:2px solid #dfa81d;border-radius:clamp(10px,2vw,28px);font-size:clamp(64px,min(14vw,29vh),240px);font-weight:900;line-height:1;font-variant-numeric:tabular-nums;box-shadow:0 4px 12px #16352918}
-.big-number.is-empty{background:#e8f1e9;color:#678474;border-color:#cbd9ce;box-shadow:none}
-@media (orientation:portrait),(max-width:650px) and (min-height:461px){.game-stage{flex-direction:column;gap:5px}.number-display{flex:0 0 clamp(48px,15dvh,130px);width:100%;align-items:center}.big-number{width:clamp(92px,32vw,200px);height:100%;aspect-ratio:auto;font-size:clamp(40px,11dvh,110px)}}
-@media (max-height:460px) and (orientation:landscape){.number-display{flex-basis:clamp(80px,22%,220px)}.big-number{font-size:clamp(45px,min(14vw,27vh),120px)}}
+
+/* Recupera els tres indicadors originals. Sense llegenda de colors. */
+.scoreboard{flex:none;display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:clamp(5px,1vw,14px);width:100%;max-width:1100px;margin:0 auto}
+.score-card{min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:center;background:#e8f1e9;border:1px solid #b8cdbd;border-radius:10px;padding:clamp(3px,.6vh,7px);color:var(--green)}
+.score-card span{font-size:clamp(11px,1.9vh,19px);font-weight:700;line-height:1.1}
+.score-card strong{display:block;font-size:clamp(30px,7vh,76px);line-height:1;letter-spacing:-.03em;font-weight:900;margin-top:3px}
+.score-current{background:#fff0bd;border:2px solid #e6b62d;color:#574000}
+.score-current strong{font-size:clamp(44px,11vh,118px);color:#392b00}
+.number{font-size:calc(var(--cell)*.65);font-weight:900}
+@media(max-height:460px){.score-card{padding:2px}.score-card span{font-size:10px}.score-card strong{font-size:26px;margin-top:1px}.score-current strong{font-size:36px}}
