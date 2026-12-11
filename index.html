@@ -6,25 +6,21 @@
   <meta name="theme-color" content="#073e2d">
   <title>La Quina de Viladasens</title>
   <link rel="icon" href="viladasens.webp">
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=2">
+  <script src="script.js?v=2" defer></script>
 </head>
 <body>
   <header class="header">
     <div class="header-inner">
       <div class="municipi"><img src="viladasens.webp" alt="Escut de Viladasens"><div>Ajuntament de<strong>Viladasens</strong></div></div>
-      <div class="heading"><h1>LA QUINA</h1><p>Quina solidària de Viladasens</p></div>
+      <div class="heading"><h1>LA QUINA</h1><p>Ajuntament de Viladasens</p></div>
       <div class="beneficiary"><span>Activitat solidària</span><img id="marato-logo" src="marato.png" alt="Per La Marató de 3Cat" hidden><span id="marato-text" class="marato-text">Per La Marató</span></div>
     </div>
+    <svg class="ribbon" viewBox="0 0 1440 48" preserveAspectRatio="none" aria-hidden="true"><path fill="#f5cb26" d="M0 10 Q180 -6 410 24 T850 39 Q1100 36 1440 5 L1440 48 H0Z"/><path fill="#bb152c" d="M0 25 Q180 2 410 32 T850 44 Q1100 40 1440 15 L1440 48 H0Z"/><path fill="#fafaf7" d="M0 38 Q180 12 410 36 T850 46 Q1100 44 1440 29 L1440 48 H0Z"/></svg>
   </header>
   <main>
-    <section class="stats" aria-label="Estat de la partida">
-      <div class="stat"><span>Cantats</span><strong id="count">0</strong></div>
-      <div class="stat last" aria-live="polite"><span>Últim número</span><strong id="last">—</strong></div>
-      <div class="stat"><span>Pendents</span><strong id="remaining">90</strong></div>
-    </section>
-    <div class="board-header"><h2>Tauler de joc</h2><div class="legend"><span class="swatch"></span> Cantat <span class="swatch gold"></span> Últim</div></div>
-    <section id="board" class="board" aria-label="Números de l’1 al 90"></section>
+    <div class="board-header">Pendents: <strong id="remaining">90</strong></div>
+    <div class="board-wrap"><section id="board" class="board" aria-label="Números de l’1 al 90"></section></div>
     <noscript>Cal activar JavaScript per jugar.</noscript>
     <div class="actions">
       <button id="undo" class="action" type="button">↶ Desfer últim</button>
@@ -32,9 +28,8 @@
       <button id="reset" class="action danger" type="button">↻ Reiniciar partida</button>
     </div>
     <section class="history"><h2>Historial de números cantats</h2><div id="history" class="chips"></div></section>
-    <p id="status" class="status" role="status"></p>
+    <p id="status" class="status" role="status" hidden></p>
   </main>
-  <footer>Viladasens · Quina solidària</footer>
   <dialog id="reset-dialog"><h2>Reiniciar la partida?</h2><p>S'esborraran tots els números cantats.</p><form method="dialog" class="actions"><button class="action" value="cancel" autofocus>Cancel·lar</button><button class="action danger" value="reset">Reiniciar</button></form></dialog>
 </body>
 </html>

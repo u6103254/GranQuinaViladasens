@@ -10,7 +10,7 @@ try {
 } catch (_) { /* La partida continua encara que no hi hagi desament local. */ }
 function save() {
   try { localStorage.setItem(KEY, JSON.stringify(called)); }
-  catch (_) { byId('status').textContent = 'El navegador no permet desar la partida automàticament.'; }
+  catch (_) { notice('El navegador no permet desar la partida automàticament.'); }
 }
 const buttons = [];
 for (let n = 1; n <= 90; n++) {
@@ -28,9 +28,7 @@ for (let n = 1; n <= 90; n++) {
 function render() {
   const last = called[called.length - 1];
   const set = new Set(called);
-  byId('count').textContent = called.length;
   byId('remaining').textContent = 90 - called.length;
-  byId('last').textContent = last ?? '—';
   buttons.forEach((button, i) => {
     const n = i + 1;
     button.classList.toggle('called', set.has(n));
@@ -49,6 +47,7 @@ function render() {
       chip.className = 'chip'; chip.textContent = n; history.append(chip);
     });
   }
+  requestAnimationFrame(fitBoard);
 }
 byId('undo').addEventListener('click', () => { called.pop(); save(); render(); });
 function reset() { called = []; save(); render(); }
@@ -62,7 +61,7 @@ byId('fullscreen').addEventListener('click', async () => {
     if (document.fullscreenElement) await document.exitFullscreen();
     else if (document.documentElement.requestFullscreen) await document.documentElement.requestFullscreen();
     else throw new Error('Fullscreen no disponible');
-  } catch (_) { byId('status').textContent = 'Pantalla completa no disponible. Pots provar F11 a l’ordinador.'; }
+  } catch (_) { notice('Pantalla completa no disponible. Pots provar F11 a l’ordinador.'); }
 });
 document.addEventListener('fullscreenchange', () => { byId('fullscreen').textContent = document.fullscreenElement ? '⛶ Sortir de pantalla completa' : '⛶ Pantalla completa'; });
 // Quan s'afegeix el fitxer oficial marato.png, substitueix automàticament el text provisional.
@@ -70,4 +69,19 @@ const logo = byId('marato-logo');
 function showLogo() { logo.hidden = false; byId('marato-text').hidden = true; }
 logo.addEventListener('load', showLogo);
 if (logo.complete && logo.naturalWidth > 0) showLogo();
-render();
+
+const wrap = document.querySelector('.board-wrap');
+function fitBoard() {
+  const gap = parseFloat(getComputedStyle(board).columnGap) || 0;
+  const size = Math.max(1, Math.floor(Math.min((wrap.clientWidth - 9 * gap) / 10, (wrap.clientHeight - 8 * gap) / 9)));
+  board.style.setProperty('--cell', size + 'px');
+}
+let noticeTimer;
+function notice(message) {
+  const status = byId('status'); status.textContent = message; status.hidden = false;
+  clearTimeout(noticeTimer); noticeTimer = setTimeout(() => {status.hidden = true;}, 6000);
+}
+if ('ResizeObserver' in window) new ResizeObserver(fitBoard).observe(wrap);
+window.addEventListener('resize', fitBoard);
+document.addEventListener('fullscreenchange', () => requestAnimationFrame(fitBoard));
+render(); fitBoard();
