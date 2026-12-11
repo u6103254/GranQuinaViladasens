@@ -7,13 +7,31 @@
   <title>La Quina de Viladasens</title>
   <link rel="icon" href="viladasens.webp">
   <link rel="stylesheet" href="style.css?v=8">
+  <style>
+    .header-inner{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:clamp(7px,1.3vw,20px)}
+    .organitzadors{display:flex;align-items:center;gap:clamp(8px,1.2vw,18px);min-width:0}
+    .organitzadors .municipi,.comissio{display:flex;align-items:center;gap:clamp(5px,.7vw,10px);min-width:0}
+    .organitzadors .municipi img{width:auto;height:clamp(32px,9vh,95px);max-width:38%;object-fit:contain;flex:none}
+    .organitzadors .municipi div{padding-left:clamp(4px,.5vw,9px);font-size:clamp(10px,1vw,16px)}
+    .organitzadors .municipi strong{font-size:clamp(11px,1.3vw,22px)}
+    .comissio img{width:auto;height:clamp(32px,8vh,85px);aspect-ratio:1;object-fit:cover;border-radius:50%;flex:none}
+    .comissio span{font-size:clamp(10px,1.1vw,17px);font-weight:700;line-height:1.15}
+    .heading h1{white-space:nowrap;font-size:clamp(25px,min(5vw,8vh),82px)}
+    .beneficiary{min-width:0}
+    @media(max-width:1050px){.organitzadors{gap:7px}.organitzadors .municipi,.comissio{gap:5px}.organitzadors .municipi img,.comissio img{height:clamp(28px,6vh,60px)}.organitzadors .municipi div,.comissio span{font-size:11px}.organitzadors .municipi strong{font-size:12px}}
+    @media(max-width:650px){.header-inner{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:5px}.organitzadors{flex-direction:column;align-items:flex-start;gap:3px}.organitzadors .municipi img,.comissio img{height:24px;width:24px;max-width:none;object-fit:contain}.comissio img{object-fit:cover}.organitzadors .municipi div,.comissio span{font-size:9px}.organitzadors .municipi strong{font-size:10px}.heading h1{font-size:clamp(17px,5vw,32px);letter-spacing:0}.beneficiary img{max-width:100%}}
+    @media(max-height:460px){.organitzadors .municipi img,.comissio img{height:27px}.heading h1{font-size:24px}}
+  </style>
   <script src="script.js?v=7" defer></script>
 </head>
 <body>
   <header class="header">
     <div class="header-inner">
-      <div class="municipi"><img src="viladasens.webp" alt="Escut de Viladasens"><div>Ajuntament de<strong>Viladasens</strong></div></div>
-      <div class="heading"><h1>LA QUINA</h1><p>Ajuntament de Viladasens</p></div>
+      <div class="organitzadors">
+        <div class="municipi"><img src="viladasens.webp" alt="Escut de Viladasens"><div>Ajuntament de<strong>Viladasens</strong></div></div>
+        <div class="comissio"><img src="comissio-veins.webp" alt="Logo de la Comissió de veïns"><span>Comissió<br>de veïns</span></div>
+      </div>
+      <div class="heading"><h1>LA QUINA</h1></div>
       <div class="beneficiary"><img id="marato-logo" src="https://statics.3cat.cat/recursos/marato/img/espai-entitats/Logo-Per-La-Marato.png" alt="Per La Marató de 3Cat"></div>
     </div>
     <svg class="ribbon" viewBox="0 0 1440 48" preserveAspectRatio="none" aria-hidden="true"><path fill="#f5cb26" d="M0 10 Q180 -6 410 24 T850 39 Q1100 36 1440 5 L1440 50 H0Z"/><path fill="#bb152c" d="M0 25 Q180 2 410 32 T850 44 Q1100 40 1440 15 L1440 50 H0Z"/><path fill="#fafaf7" d="M0 38 Q180 12 410 36 T850 46 Q1100 44 1440 29 L1440 50 H0Z"/></svg>
