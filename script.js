@@ -81,14 +81,11 @@ function fitBoard() {
   const rowGap = parseFloat(getComputedStyle(board).rowGap) || 0;
   const w = wrap.clientWidth;
   const h = wrap.clientHeight;
-  const targetWidth = Math.floor(w * (w > 650 ? 0.98 : 1));
-  const minColGap = w > 650 ? 12 : 4;
+  const colGap = w <= 650 ? 4 : Math.min(20, Math.max(10, Math.round(w * 0.012)));
   const size = Math.max(1, Math.floor(Math.min(
-    (targetWidth - 9 * minColGap) / 10,
+    (w - 9 * colGap) / 10,
     (h - 8 * rowGap) / 9
   )));
-  // Distribueix tot l'espai lateral sobrant entre les deu columnes.
-  const colGap = Math.max(0, Math.floor((targetWidth - 10 * size) / 9));
   board.style.setProperty('--cell', size + 'px');
   board.style.setProperty('--column-gap', colGap + 'px');
 }
