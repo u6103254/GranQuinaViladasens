@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#073e2d">
+  <title>La Quina de Viladasens</title>
+  <link rel="icon" href="viladasens.webp">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <div class="municipi"><img src="viladasens.webp" alt="Escut de Viladasens"><div>Ajuntament de<strong>Viladasens</strong></div></div>
+      <div class="heading"><h1>LA QUINA</h1><p>Quina solidària de Viladasens</p></div>
+      <div class="beneficiary"><span>Activitat solidària</span><img id="marato-logo" src="marato.png" alt="Per La Marató de 3Cat" hidden><span id="marato-text" class="marato-text">Per La Marató</span></div>
+    </div>
+  </header>
+  <main>
+    <section class="stats" aria-label="Estat de la partida">
+      <div class="stat"><span>Cantats</span><strong id="count">0</strong></div>
+      <div class="stat last" aria-live="polite"><span>Últim número</span><strong id="last">—</strong></div>
+      <div class="stat"><span>Pendents</span><strong id="remaining">90</strong></div>
+    </section>
+    <div class="board-header"><h2>Tauler de joc</h2><div class="legend"><span class="swatch"></span> Cantat <span class="swatch gold"></span> Últim</div></div>
+    <section id="board" class="board" aria-label="Números de l’1 al 90"></section>
+    <noscript>Cal activar JavaScript per jugar.</noscript>
+    <div class="actions">
+      <button id="undo" class="action" type="button">↶ Desfer últim</button>
+      <button id="fullscreen" class="action" type="button">⛶ Pantalla completa</button>
+      <button id="reset" class="action danger" type="button">↻ Reiniciar partida</button>
+    </div>
+    <section class="history"><h2>Historial de números cantats</h2><div id="history" class="chips"></div></section>
+    <p id="status" class="status" role="status"></p>
+  </main>
+  <footer>Viladasens · Quina solidària</footer>
+  <dialog id="reset-dialog"><h2>Reiniciar la partida?</h2><p>S'esborraran tots els números cantats.</p><form method="dialog" class="actions"><button class="action" value="cancel" autofocus>Cancel·lar</button><button class="action danger" value="reset">Reiniciar</button></form></dialog>
+</body>
+</html>
