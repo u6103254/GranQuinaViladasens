@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#073e2d">
   <title>La Quina de Viladasens</title>
   <link rel="icon" href="viladasens.webp">
-  <link rel="stylesheet" href="style.css?v=3">
-  <script src="script.js?v=3" defer></script>
+  <link rel="stylesheet" href="style.css?v=4">
+  <script src="script.js?v=4" defer></script>
 </head>
 <body>
   <header class="header">
@@ -20,7 +20,10 @@
   </header>
   <main>
     <div class="board-header">Pendents: <strong id="remaining">90</strong></div>
-    <div class="board-wrap"><section id="board" class="board" aria-label="Números de l’1 al 90"></section></div>
+    <div class="game-stage">
+      <aside class="number-display" aria-label="Número seleccionat"><div id="big-number" class="big-number" role="status" aria-live="polite" aria-atomic="true">—</div></aside>
+      <div class="board-wrap"><section id="board" class="board" aria-label="Números de l’1 al 90"></section></div>
+    </div>
     <noscript>Cal activar JavaScript per jugar.</noscript>
     <div class="actions">
       <button id="undo" class="action" type="button">↶ Desfer</button>
