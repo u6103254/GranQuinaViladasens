@@ -7,6 +7,12 @@
   <title>La Quina de Viladasens</title>
   <link rel="icon" href="viladasens.webp">
   <link rel="stylesheet" href="style-v13.css">
+  <style>
+    .game-actions{position:relative;align-items:center}
+    .author-credit{position:absolute;right:0;top:50%;transform:translateY(-50%);font-size:clamp(10px,1.3vh,14px);line-height:1.2;color:#566b5d;text-align:right;white-space:nowrap}
+    @media(max-width:1050px){.game-actions{flex-wrap:wrap}.author-credit{position:static;transform:none;margin-left:auto;white-space:normal}}
+    @media(max-width:650px){.author-credit{flex-basis:100%;font-size:10px}}
+  </style>
   <script src="script-v13.js" defer></script>
 </head>
 <body>
@@ -27,15 +33,15 @@
     </section>
     <div class="board-wrap"><section id="board" class="board" aria-label="Números de l’1 al 90"></section></div>
     <noscript>Cal activar JavaScript per jugar.</noscript>
-    <div class="actions">
+    <div class="actions game-actions">
       <button id="undo" class="action" type="button">↶ Desfer</button>
       <button id="fullscreen" class="action" type="button">⛶ Pantalla completa</button>
       <button id="reset" class="action danger" type="button">↻ Reiniciar partida</button>
+      <span class="author-credit">Web dissenyada i feta per: <strong>Biel Batllori</strong></span>
     </div>
     <section class="history"><h2>Historial</h2><div id="history" class="chips"></div></section>
     <p id="status" class="status" role="status" hidden></p>
   </main>
-  <footer style="flex:none;text-align:center;padding:2px 8px 5px;font-size:clamp(10px,1.3vh,14px);line-height:1.2;color:#566b5d">Web dissenyada i feta per: <strong>Biel Batllori</strong></footer>
   <dialog id="reset-dialog"><h2>Reiniciar la partida?</h2><p>S'esborraran tots els números marcats.</p><form method="dialog" class="actions"><button class="action" value="cancel" autofocus>Cancel·lar</button><button class="action danger" value="reset">Reiniciar</button></form></dialog>
 </body>
 </html>
