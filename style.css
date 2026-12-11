@@ -34,3 +34,9 @@ main{flex:1;min-height:0;width:100%;max-width:1500px;margin:0 auto;padding:4px c
 .score-current strong{font-size:clamp(44px,11vh,118px);color:#392b00}
 .number{font-size:calc(var(--cell)*.65);font-weight:900}
 @media(max-height:460px){.score-card{padding:2px}.score-card span{font-size:10px}.score-card strong{font-size:26px;margin-top:1px}.score-current strong{font-size:36px}}
+
+/* Transició neta entre la capçalera i el tauler: evita la línia fosca del límit SVG. */
+.header{position:relative;border:0;box-shadow:none;outline:0;overflow:hidden}
+.ribbon{display:block;stroke:none;overflow:hidden;vertical-align:bottom}
+.header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--paper);pointer-events:none}
+main{border-top:0;box-shadow:none;background:var(--paper)}
