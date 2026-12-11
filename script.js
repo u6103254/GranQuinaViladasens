@@ -78,16 +78,17 @@ logo.src = 'marato.png';
 
 const wrap = document.querySelector('.board-wrap');
 function fitBoard() {
-  const styles = getComputedStyle(board);
-  const rowGap = parseFloat(styles.rowGap) || 0;
-  const minColGap = wrap.clientWidth <= 650 ? 4 : 10;
+  const rowGap = parseFloat(getComputedStyle(board).rowGap) || 0;
+  const w = wrap.clientWidth;
+  const h = wrap.clientHeight;
+  const targetWidth = Math.floor(w * (w > 650 ? 0.98 : 1));
+  const minColGap = w > 650 ? 12 : 4;
   const size = Math.max(1, Math.floor(Math.min(
-    (wrap.clientWidth - 9 * minColGap) / 10,
-    (wrap.clientHeight - 8 * rowGap) / 9
+    (targetWidth - 9 * minColGap) / 10,
+    (h - 8 * rowGap) / 9
   )));
-  const availableGap = Math.floor((wrap.clientWidth - 10 * size) / 9);
-  const preferredGap = Math.round((wrap.clientWidth * 0.94 - 10 * size) / 9);
-  const colGap = Math.max(0, Math.min(availableGap, Math.max(minColGap, Math.min(preferredGap, Math.round(size * 0.95)))));
+  // Distribueix tot l'espai lateral sobrant entre les deu columnes.
+  const colGap = Math.max(0, Math.floor((targetWidth - 10 * size) / 9));
   board.style.setProperty('--cell', size + 'px');
   board.style.setProperty('--column-gap', colGap + 'px');
 }
