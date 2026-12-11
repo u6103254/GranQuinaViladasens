@@ -29,9 +29,9 @@ function render() {
   const last = called[called.length - 1];
   const display = byId('big-number');
   display.textContent = last ?? '—';
-  byId('count').textContent = called.length;
+
   const set = new Set(called);
-  byId('remaining').textContent = 90 - called.length;
+
   buttons.forEach((button, i) => {
     const n = i + 1;
     button.classList.toggle('called', set.has(n));

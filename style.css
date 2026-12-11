@@ -40,3 +40,6 @@ main{flex:1;min-height:0;width:100%;max-width:1500px;margin:0 auto;padding:4px c
 .ribbon{display:block;stroke:none;overflow:hidden;vertical-align:bottom}
 .header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--paper);pointer-events:none}
 main{border-top:0;box-shadow:none;background:var(--paper)}
+
+/* Només es mostra l'últim número, centrat i amb la mida original. */
+.scoreboard{display:flex;justify-content:center;max-width:1100px}.score-current{width:min(100%,440px);flex:none}
