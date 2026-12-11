@@ -78,9 +78,18 @@ logo.src = 'marato.png';
 
 const wrap = document.querySelector('.board-wrap');
 function fitBoard() {
-  const gap = parseFloat(getComputedStyle(board).columnGap) || 0;
-  const size = Math.max(1, Math.floor(Math.min((wrap.clientWidth - 9 * gap) / 10, (wrap.clientHeight - 8 * gap) / 9)));
+  const styles = getComputedStyle(board);
+  const rowGap = parseFloat(styles.rowGap) || 0;
+  const minColGap = wrap.clientWidth <= 650 ? 4 : 10;
+  const size = Math.max(1, Math.floor(Math.min(
+    (wrap.clientWidth - 9 * minColGap) / 10,
+    (wrap.clientHeight - 8 * rowGap) / 9
+  )));
+  const availableGap = Math.floor((wrap.clientWidth - 10 * size) / 9);
+  const preferredGap = Math.round((wrap.clientWidth * 0.94 - 10 * size) / 9);
+  const colGap = Math.max(0, Math.min(availableGap, Math.max(minColGap, Math.min(preferredGap, Math.round(size * 0.95)))));
   board.style.setProperty('--cell', size + 'px');
+  board.style.setProperty('--column-gap', colGap + 'px');
 }
 let noticeTimer;
 function notice(message) {
