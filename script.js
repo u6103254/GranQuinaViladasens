@@ -64,11 +64,14 @@ byId('fullscreen').addEventListener('click', async () => {
   } catch (_) { notice('Pantalla completa no disponible. Pots provar F11 a l’ordinador.'); }
 });
 document.addEventListener('fullscreenchange', () => { byId('fullscreen').textContent = document.fullscreenElement ? '⛶ Sortir de pantalla completa' : '⛶ Pantalla completa'; });
-// Quan s'afegeix el fitxer oficial marato.png, substitueix automàticament el text provisional.
+// Logotip oficial d'activitats de 3Cat; si hi ha una còpia local, la prioritzem.
 const logo = byId('marato-logo');
-function showLogo() { logo.hidden = false; byId('marato-text').hidden = true; }
-logo.addEventListener('load', showLogo);
-if (logo.complete && logo.naturalWidth > 0) showLogo();
+const remoteLogo = logo.src;
+let triedRemote = false;
+logo.addEventListener('error', () => {
+  if (!triedRemote) { triedRemote = true; logo.src = remoteLogo; }
+});
+logo.src = 'marato.png';
 
 const wrap = document.querySelector('.board-wrap');
 function fitBoard() {
