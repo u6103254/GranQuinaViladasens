@@ -100,3 +100,8 @@ main{max-width:none;padding-inline:clamp(7px,1.3vw,24px);gap:clamp(3px,.5vh,6px)
   .comissio span{font-size:9px}
   .comissio span strong{white-space:normal}
 }
+
+/* Separació fixa i compacta, independent de l'amplada sobrant. */
+.board{column-gap:clamp(5px,.7vw,10px);row-gap:2px}
+@media(max-width:650px){.board{column-gap:4px;row-gap:2px}}
+@media(max-height:460px){.board{row-gap:1px}}

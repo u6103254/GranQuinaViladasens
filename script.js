@@ -78,16 +78,14 @@ logo.src = 'marato.png';
 
 const wrap = document.querySelector('.board-wrap');
 function fitBoard() {
-  const rowGap = parseFloat(getComputedStyle(board).rowGap) || 0;
-  const w = wrap.clientWidth;
-  const h = wrap.clientHeight;
-  const colGap = w <= 650 ? 4 : Math.min(20, Math.max(10, Math.round(w * 0.012)));
+  const styles = getComputedStyle(board);
+  const rowGap = parseFloat(styles.rowGap) || 0;
+  const colGap = parseFloat(styles.columnGap) || 0;
   const size = Math.max(1, Math.floor(Math.min(
-    (w - 9 * colGap) / 10,
-    (h - 8 * rowGap) / 9
+    (wrap.clientWidth - 9 * colGap) / 10,
+    (wrap.clientHeight - 8 * rowGap) / 9
   )));
   board.style.setProperty('--cell', size + 'px');
-  board.style.setProperty('--column-gap', colGap + 'px');
 }
 let noticeTimer;
 function notice(message) {

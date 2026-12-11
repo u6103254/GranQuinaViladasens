@@ -1,0 +1,107 @@
+:root{color-scheme:light;--green:#073e2d;--green2:#168449;--gold:#ffda61;--red:#b5222b;--ink:#163529;--paper:#f6f7f2;--line:#cbd9ce}*{box-sizing:border-box}body{margin:0;font-family:Arial,system-ui,sans-serif;background:var(--paper);color:var(--ink);font-variant-numeric:tabular-nums}button{font:inherit;cursor:pointer}button:focus-visible{outline:3px solid #1665cc;outline-offset:3px}button:disabled{opacity:.42;cursor:default}.header{background:linear-gradient(115deg,#073e2d,#09503a,#073e2d);color:white;border-bottom:5px solid var(--gold);box-shadow:0 3px 0 var(--red)}.header-inner{max-width:1450px;margin:auto;padding:16px 30px;display:grid;grid-template-columns:1fr 1.5fr 1fr;align-items:center;gap:15px}.municipi{display:flex;align-items:center;gap:14px;font-size:15px}.municipi img{width:64px;height:90px;object-fit:contain}.municipi strong{display:block;font-size:23px}.heading{text-align:center}.heading h1{font-family:Georgia,serif;font-size:clamp(34px,5.5vw,68px);line-height:1;margin:0;letter-spacing:2px}.heading p{margin:8px 0 0;color:#ffe8a0;font-size:clamp(12px,1.8vw,20px)}.beneficiary{display:flex;flex-direction:column;align-items:flex-end;gap:8px;font-size:12px}.beneficiary img{max-width:190px;width:100%;max-height:72px;object-fit:contain}.marato-text{font-size:clamp(14px,2vw,24px);font-weight:bold;background:#fff;color:var(--green);padding:10px 15px;border-radius:8px}main{max-width:1450px;margin:auto;padding:22px 30px 12px}.stats{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:12px;margin-bottom:16px}.stat{background:#e8f1e9;border:1px solid #b8cdbd;border-radius:12px;text-align:center;padding:10px}.stat span{font-size:clamp(11px,1.6vw,18px);font-weight:bold;display:block}.stat strong{font-size:clamp(34px,5vw,62px);display:block;line-height:1.04;margin-top:3px}.stat.last{background:#fff0bd;border:2px solid #e6b62d;color:#574000}.board-header{display:flex;align-items:center;justify-content:space-between;margin:10px 0;gap:8px}.board-header h2,.history h2{font-size:15px;margin:0}.legend{display:flex;align-items:center;gap:6px;font-size:12px}.swatch{width:12px;height:12px;display:inline-block;background:var(--green2);border-radius:3px}.swatch.gold{background:var(--gold);margin-left:7px}.board{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px}.number{min-width:0;height:clamp(35px,5.6vh,60px);padding:0;border:1px solid #bac9bf;border-radius:7px;background:#fff;color:var(--ink);font-size:clamp(17px,2.7vw,34px);font-weight:800;transition:background .12s,transform .12s}.number:hover{border-color:var(--green2);transform:translateY(-1px)}.number.called{background:var(--green2);color:white;border-color:var(--green2)}.number.latest{background:var(--gold);color:#392b00;border:2px solid #e3b227}.actions{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;margin:16px 0}.action{padding:10px 16px;border:1px solid #719b80;background:white;color:var(--green);border-radius:8px;font-weight:bold;font-size:14px}.action.danger{color:white;background:var(--red);border-color:var(--red)}.history{padding:12px 15px;background:#e8f1e9;border:1px solid #d5e2d7;border-radius:10px;display:flex;align-items:center;gap:16px}.history h2{flex-shrink:0}.chips{display:flex;flex-wrap:wrap;gap:5px;align-items:center}.chip{padding:6px 9px;border-radius:16px;background:white;font-size:14px;font-weight:bold;min-width:30px;text-align:center}.chip:first-child{background:var(--gold)}.empty,.status,footer{font-size:12px;color:#566b5d}.status{margin:6px 0;min-height:14px}footer{text-align:center;padding:0 10px 12px}dialog{border:1px solid var(--line);border-radius:15px;color:var(--ink);max-width:90vw;padding:24px}dialog::backdrop{background:#0007}dialog h2{margin-top:0}dialog .actions{margin-bottom:0}body:fullscreen{overflow:auto;background:var(--paper)}[hidden]{display:none!important}@media(max-width:650px){.header-inner{padding:12px;grid-template-columns:1fr 1fr;gap:10px}.heading{grid-row:1;grid-column:1/-1}.municipi{font-size:11px;gap:7px}.municipi img{width:37px;height:52px}.municipi strong{font-size:17px}.beneficiary{font-size:10px}.beneficiary img{max-width:125px;max-height:42px}.marato-text{padding:7px 9px}main{padding:14px 9px}.stats{gap:6px}.stat{padding:8px 3px}.board{gap:3px}.number{height:42px;border-radius:5px;font-size:17px}.actions{gap:6px}.action{padding:9px 10px;font-size:12px}.history{align-items:flex-start;flex-direction:column;gap:9px}.legend{font-size:10px}.board-header h2{font-size:13px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Tauler de projecció: totes les caselles comparteixen la mateixa mida. */
+:root{--paper:#fafaf7;--green2:#25833b;--gap:5px;--cell:40px}
+html{height:100%}body{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+.header{flex:none;border:0;box-shadow:none;background:radial-gradient(ellipse at 70% 100%,#39765355,transparent 58%),linear-gradient(115deg,#073e2d,#09503a,#073e2d)}
+.header-inner{padding:clamp(5px,1.3vh,16px) clamp(8px,3vw,40px) 4px;grid-template-columns:1fr 1.65fr 1fr;gap:12px}
+.municipi img{width:auto;height:clamp(32px,10vh,110px);max-width:35%;object-fit:contain}
+.municipi div{border-left:1px solid #ffffff80;padding-left:9px}
+.municipi{font-size:clamp(9px,1.2vw,18px);gap:9px}.municipi strong{font-size:clamp(12px,1.8vw,25px)}
+.heading h1{font-size:clamp(24px,min(6vw,8vh),82px);text-shadow:0 2px 3px #0005}.heading p{margin:4px 0 0;font-size:clamp(10px,1.5vw,20px);color:#fff4d1;display:flex;align-items:center;justify-content:center;gap:8px}.heading p:before,.heading p:after{content:"";height:2px;background:#e8c34a;width:clamp(8px,3vw,40px)}
+.beneficiary img{max-height:clamp(24px,7vh,65px)}.marato-text{color:#245a87;font-size:clamp(11px,1.6vw,24px);padding:7px 11px}.ribbon{display:block;width:100%;height:clamp(8px,2.4vh,26px)}
+main{flex:1;min-height:0;width:100%;max-width:1500px;margin:0 auto;padding:4px clamp(6px,2vw,24px) 7px;display:flex;flex-direction:column;gap:clamp(3px,.8vh,9px)}
+.board-header{flex:none;justify-content:center;margin:0;gap:4px;font-size:clamp(10px,1.4vh,14px);color:#556b5e}.board-header strong{color:var(--green)}
+.board-wrap{flex:1 1 0;min-height:0;min-width:0;display:flex;align-items:center;justify-content:center}
+.board{flex:none;display:grid;grid-template-columns:repeat(10,var(--cell));grid-template-rows:repeat(9,var(--cell));gap:var(--gap)}
+.number{box-sizing:border-box;display:grid;place-items:center;width:var(--cell);height:var(--cell);aspect-ratio:1/1;min-width:0;padding:0;border-radius:clamp(2px,calc(var(--cell)*.11),8px);font-size:calc(var(--cell)*.49);line-height:1}.number:hover{transform:none}
+.actions{flex:none;margin:0;gap:clamp(4px,1vw,14px);flex-wrap:nowrap}.action{padding:clamp(5px,1vh,12px) clamp(7px,1.6vw,24px);font-size:clamp(10px,1.7vh,17px);line-height:1.15}.action.danger{background:linear-gradient(#d13930,#aa211c)}
+.history{flex:none;min-width:0;max-height:23dvh;overflow:auto;gap:8px;padding:clamp(3px,.7vh,9px) clamp(5px,1.2vw,16px)}.history h2{font-size:clamp(10px,1.5vh,16px);margin:0}.chips{min-width:0;flex:1;gap:3px}.chip{padding:2px 4px;min-width:clamp(18px,2.7vh,30px);background:#d7e8d2;border:1px solid #ffffffa0;font-size:clamp(10px,1.55vh,15px);line-height:1.15}.chip:first-child{background:var(--gold)}
+.status{position:fixed;bottom:8px;left:50%;transform:translateX(-50%);z-index:5;background:#fff9de;border:1px solid #debe64;padding:7px;border-radius:6px;max-width:90vw;margin:0}html:fullscreen,html:fullscreen body{height:100%;overflow:hidden}dialog .actions{margin-top:15px;flex-wrap:wrap}
+@media(max-width:650px){:root{--gap:3px}.header-inner{padding:6px 9px 3px;grid-template-columns:1fr 1.2fr 1fr;gap:6px}.heading{grid-row:auto;grid-column:auto}.heading h1{font-size:clamp(18px,5.2vw,33px);letter-spacing:0}.heading p{font-size:9px}.heading p:before,.heading p:after{display:none}.municipi img{height:38px;max-width:35%}.municipi{gap:4px;font-size:9px}.municipi div{padding-left:4px}.municipi strong{font-size:11px}.beneficiary{font-size:9px}.marato-text{font-size:10px;padding:5px}.history{flex-direction:column;align-items:stretch;gap:4px}.history h2{font-size:11px}.chip{font-size:10px;min-width:19px}.action{font-size:10px;padding:6px 5px}}
+@media(max-height:460px){.header-inner{padding:3px 8px 2px}.municipi img{height:30px}.heading h1{font-size:24px}.heading p{font-size:9px;margin:2px 0}.ribbon{height:7px}.action{padding:4px 7px;font-size:10px}.history{padding:3px 6px;gap:4px}.history h2{font-size:10px}.chip{font-size:9px;min-width:17px;padding:1px 3px}.chips{gap:2px}main{gap:3px;padding-bottom:3px}}
+
+/* Logotip oficial sense text addicional ni deformacions. */
+.beneficiary{justify-content:center;align-items:flex-end}.beneficiary img{display:block;width:auto;max-width:100%;height:auto;max-height:clamp(26px,8vh,80px);object-fit:contain;background:#fff;border-radius:6px;padding:4px;box-sizing:border-box}
+
+
+/* Recupera els tres indicadors originals. Sense llegenda de colors. */
+.scoreboard{flex:none;display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:clamp(5px,1vw,14px);width:100%;max-width:1100px;margin:0 auto}
+.score-card{min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:center;background:#e8f1e9;border:1px solid #b8cdbd;border-radius:10px;padding:clamp(3px,.6vh,7px);color:var(--green)}
+.score-card span{font-size:clamp(11px,1.9vh,19px);font-weight:700;line-height:1.1}
+.score-card strong{display:block;font-size:clamp(30px,7vh,76px);line-height:1;letter-spacing:-.03em;font-weight:900;margin-top:3px}
+.score-current{background:#fff0bd;border:2px solid #e6b62d;color:#574000}
+.score-current strong{font-size:clamp(44px,11vh,118px);color:#392b00}
+.number{font-size:calc(var(--cell)*.65);font-weight:900}
+@media(max-height:460px){.score-card{padding:2px}.score-card span{font-size:10px}.score-card strong{font-size:26px;margin-top:1px}.score-current strong{font-size:36px}}
+
+/* Transició neta entre la capçalera i el tauler: evita la línia fosca del límit SVG. */
+.header{position:relative;border:0;box-shadow:none;outline:0;overflow:hidden}
+.ribbon{display:block;stroke:none;overflow:hidden;vertical-align:bottom}
+.header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--paper);pointer-events:none}
+main{border-top:0;box-shadow:none;background:var(--paper)}
+
+/* Només es mostra l'últim número, centrat i amb la mida original. */
+.scoreboard{display:flex;justify-content:center;max-width:1100px}.score-current{width:min(100%,440px);flex:none}
+
+/* Historial de projecció: números grans i llegibles sense tapar el tauler. */
+.history{align-items:flex-start;gap:clamp(8px,1vw,16px);padding:clamp(6px,1vh,12px) clamp(8px,1.4vw,20px);max-height:24dvh;overflow:auto;scrollbar-width:thin}
+.history h2{font-size:clamp(16px,2.4vh,26px);font-weight:800;line-height:1.2;padding-top:5px;color:var(--green)}
+.chips{gap:clamp(4px,.65vh,7px);align-content:flex-start}
+.chip{display:inline-grid;place-items:center;min-width:clamp(31px,4.8vh,52px);height:clamp(30px,4.5vh,49px);padding:0 6px;font-size:clamp(17px,2.65vh,29px);font-weight:900;line-height:1;border:1px solid #b2c9b5;background:#d7e8d2;color:var(--green);border-radius:8px}
+.chip:first-child{background:var(--gold);color:#392b00;border-color:#dfa81d}
+.history .empty{font-size:clamp(14px,1.9vh,20px);padding:5px 0}
+@media(max-width:650px){.history{gap:5px;max-height:24dvh}.history h2{font-size:16px;padding:0}.chip{font-size:17px;min-width:31px;height:30px}}
+@media(max-height:460px){.history{padding:4px 7px;gap:6px;max-height:24vh}.history h2{font-size:13px;padding-top:3px}.chip{font-size:14px;min-width:25px;height:24px}.history .empty{font-size:12px;padding:3px 0}}
+
+/* Capçalera conjunta: Ajuntament i Comissió de veïns, títol centrat i La Marató. */
+.header-inner{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr) minmax(0,1.45fr);grid-template-areas:"organitzadors titol marato";align-items:center;gap:clamp(7px,1vw,18px)}
+.organitzadors{grid-area:organitzadors;display:flex;align-items:center;justify-content:flex-start;gap:clamp(8px,1.1vw,18px);min-width:0}
+.organitzadors .municipi,.comissio{display:flex;align-items:center;gap:clamp(5px,.6vw,10px);min-width:0}
+.organitzadors .municipi img{width:auto;height:clamp(30px,min(9vh,6vw),98px);max-width:38%;object-fit:contain;flex:none}
+.organitzadors .municipi div{padding-left:clamp(4px,.5vw,9px);font-size:clamp(10px,1vw,17px);line-height:1.15}
+.organitzadors .municipi strong{font-size:clamp(12px,1.35vw,23px);line-height:1.15}
+.comissio{border-left:1px solid #ffffff60;padding-left:clamp(8px,1vw,16px)}
+.comissio img{display:block;width:clamp(30px,min(8.5vh,5.5vw),88px);height:auto;aspect-ratio:1/1;object-fit:contain;border-radius:50%;flex:none}
+.comissio span{font-size:clamp(11px,1.15vw,19px);font-weight:700;line-height:1.15}
+.heading{grid-area:titol;grid-row:auto;grid-column:auto;min-width:0;display:flex;align-items:center;justify-content:center}
+.heading h1{white-space:nowrap;margin:0;font-size:clamp(22px,min(4.5vw,8vh),82px);letter-spacing:1px}
+.beneficiary{grid-area:marato;min-width:0}
+.beneficiary img{max-width:100%}
+@media(max-width:1100px){.organitzadors{gap:7px}.organitzadors .municipi,.comissio{gap:4px}.comissio{padding-left:7px}.organitzadors .municipi div,.comissio span{font-size:11px}.organitzadors .municipi strong{font-size:13px}}
+@media(max-width:850px) and (min-width:651px){.organitzadors{flex-direction:column;align-items:flex-start;gap:4px}.comissio{border-left:0;padding-left:0}.organitzadors .municipi img,.comissio img{height:clamp(24px,4.5vh,40px);width:clamp(24px,4.5vh,40px);max-width:none}.organitzadors .municipi div{padding-left:0;border-left:0}.comissio span br{display:none}.comissio span br::after{content:" "}}
+@media(max-width:650px){.header-inner{grid-template-columns:minmax(0,1fr) minmax(0,.42fr);grid-template-areas:"titol titol" "organitzadors marato";gap:5px;padding:5px 8px 3px}.heading h1{font-size:clamp(22px,6.6vw,39px);letter-spacing:0}.organitzadors{gap:6px;flex-direction:row}.organitzadors .municipi img,.comissio img{height:26px;width:26px;max-width:none}.organitzadors .municipi div{font-size:9px;padding-left:3px}.organitzadors .municipi strong{font-size:10px}.comissio span{font-size:9px}.comissio{padding-left:6px}.beneficiary img{max-height:34px}}
+@media(max-height:460px) and (min-width:651px){.organitzadors .municipi img,.comissio img{height:27px;width:27px;max-width:none}.heading h1{font-size:24px}}
+
+/* Projecció: més separació lateral i xifres més grans, mantenint caselles quadrades. */
+.board{row-gap:2px;column-gap:var(--column-gap,10px)}
+.number{font-size:calc(var(--cell)*.72)}
+@media(max-width:650px){.board{row-gap:2px;column-gap:var(--column-gap,4px)}}
+@media(max-height:460px){.board{row-gap:1px}}
+
+/* Tauler de projecció de costat a costat, amb xifres més grans. */
+main{max-width:none;padding-inline:clamp(7px,1.3vw,24px);gap:clamp(3px,.5vh,6px)}
+.board{row-gap:1px;column-gap:var(--column-gap,12px)}
+.number{font-size:calc(var(--cell)*.80);letter-spacing:-.045em;font-weight:900}
+.comissio span{line-height:1.13}
+.comissio span strong{font:inherit;white-space:nowrap}
+@media(min-width:851px){
+  .score-current{flex-direction:row;align-items:center;gap:clamp(12px,2vw,30px);padding-block:3px}
+  .score-current strong{margin:0}
+}
+@media(min-width:851px) and (max-width:1100px){
+  .comissio span{font-size:10px}
+}
+@media(max-width:850px) and (min-width:651px){
+  .comissio span br{display:initial}
+}
+@media(max-width:650px){
+  .board{row-gap:1px;column-gap:var(--column-gap,4px)}
+  .comissio span{font-size:9px}
+  .comissio span strong{white-space:normal}
+}
+
+/* Separació fixa i compacta, independent de l'amplada sobrant. */
+.board{column-gap:clamp(5px,.7vw,10px);row-gap:2px}
+@media(max-width:650px){.board{column-gap:4px;row-gap:2px}}
+@media(max-height:460px){.board{row-gap:1px}}
