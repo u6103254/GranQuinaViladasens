@@ -43,3 +43,13 @@ main{border-top:0;box-shadow:none;background:var(--paper)}
 
 /* Només es mostra l'últim número, centrat i amb la mida original. */
 .scoreboard{display:flex;justify-content:center;max-width:1100px}.score-current{width:min(100%,440px);flex:none}
+
+/* Historial de projecció: números grans i llegibles sense tapar el tauler. */
+.history{align-items:flex-start;gap:clamp(8px,1vw,16px);padding:clamp(6px,1vh,12px) clamp(8px,1.4vw,20px);max-height:24dvh;overflow:auto;scrollbar-width:thin}
+.history h2{font-size:clamp(16px,2.4vh,26px);font-weight:800;line-height:1.2;padding-top:5px;color:var(--green)}
+.chips{gap:clamp(4px,.65vh,7px);align-content:flex-start}
+.chip{display:inline-grid;place-items:center;min-width:clamp(31px,4.8vh,52px);height:clamp(30px,4.5vh,49px);padding:0 6px;font-size:clamp(17px,2.65vh,29px);font-weight:900;line-height:1;border:1px solid #b2c9b5;background:#d7e8d2;color:var(--green);border-radius:8px}
+.chip:first-child{background:var(--gold);color:#392b00;border-color:#dfa81d}
+.history .empty{font-size:clamp(14px,1.9vh,20px);padding:5px 0}
+@media(max-width:650px){.history{gap:5px;max-height:24dvh}.history h2{font-size:16px;padding:0}.chip{font-size:17px;min-width:31px;height:30px}}
+@media(max-height:460px){.history{padding:4px 7px;gap:6px;max-height:24vh}.history h2{font-size:13px;padding-top:3px}.chip{font-size:14px;min-width:25px;height:24px}.history .empty{font-size:12px;padding:3px 0}}
